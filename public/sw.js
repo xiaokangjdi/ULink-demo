@@ -1,4 +1,4 @@
-/* MT-Link offline cache.
+/* ULink offline cache.
  *
  * The app is a static Vite bundle plus two kinds of runtime data:
  *  - same-origin API JSON (pairs/users/match),
@@ -8,12 +8,12 @@
  *  - navigations and API GETs are network-first, falling back to the cache;
  *  - hashed Vite assets and map tiles are cache-first;
  *  - POST /api/match is cached by an exact-body key, so a pair that worked online
- *    can still be opened when the backend is unavailable. No response is fabricated:
+ *    can still be opened when the network is unavailable. No response is fabricated:
  *    a cache miss while offline returns an explicit 503 JSON error.
  *
  * It is registered only in production builds (see main.tsx), so HMR is unaffected.
  */
-const VERSION = "mtlink-v1";
+const VERSION = "ulink-v1";
 const SHELL = `${VERSION}-shell`;
 const API = `${VERSION}-api`;
 const TILES = `${VERSION}-tiles`;
@@ -40,7 +40,7 @@ const isAsset = (url) =>
 const matchCacheKey = async (request) => {
   const body = await request.clone().text();
   return new Request(
-    `${self.location.origin}/__mtlink_cache/match?body=${encodeURIComponent(body)}`,
+    `${self.location.origin}/__ulink_cache/match?body=${encodeURIComponent(body)}`,
     { method: "GET" },
   );
 };
@@ -59,7 +59,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith("mtlink-") && !key.startsWith(VERSION))
+            .filter((key) => (key.startsWith("mtlink-") || key.startsWith("ulink-")) && !key.startsWith(VERSION))
             .map((key) => caches.delete(key)),
         ),
       )
@@ -143,7 +143,7 @@ self.addEventListener("fetch", (event) => {
             (await caches.match("/"));
           return (
             cached ||
-            new Response("MT-Link is offline and the app shell was not cached yet.", {
+            new Response("ULink is offline and the app shell was not cached yet.", {
               status: 503,
               headers: { "Content-Type": "text/plain" },
             })
