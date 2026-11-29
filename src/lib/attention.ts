@@ -27,7 +27,7 @@ export interface AttentionLink {
  * comparable with the hand-built co-occurrence pairs. `direction="both"` keeps the
  * stronger of A -> B and B -> A, which matches the symmetric model.
  *
- * When the backend reduced a very large matrix, token numbers refer to the start
+ * When a very large matrix was reduced before display, token numbers refer to the start
  * of a reduced block.
  */
 export function topAttentionLinks(

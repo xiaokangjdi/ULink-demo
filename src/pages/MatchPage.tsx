@@ -617,7 +617,7 @@ export default function MatchPage() {
           }
         : null,
       provenance: {
-        dataset: "released MT-Link trajectories",
+        dataset: "released benchmark trajectories",
         ground_truth_used_by_model: false,
         score_semantics: result?.prediction.score_semantics ?? null,
       },
@@ -626,7 +626,7 @@ export default function MatchPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `MT-Link_${combo?.id ?? "case"}_${detailA?.user_id ?? "a"}_${detailB?.user_id ?? "b"}_seed${seed || "default"}.json`;
+    link.download = `ULink_${combo?.id ?? "case"}_${detailA?.user_id ?? "a"}_${detailB?.user_id ?? "b"}_seed${seed || "default"}.json`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -639,12 +639,12 @@ export default function MatchPage() {
     return (
       <main className="mx-auto max-w-[900px] px-6 pb-20 pt-12">
         <div className="rounded-2xl border border-rose-100 bg-rose-50/70 p-6">
-          <h1 className="text-lg font-bold text-rose-700">The backend is not reachable</h1>
+          <h1 className="text-lg font-bold text-rose-700">The demo could not start</h1>
           <p className="mt-2 text-sm leading-6 text-rose-900">{bootError}</p>
-          <pre className="mt-4 overflow-x-auto rounded-xl bg-white/80 p-4 text-xs text-slate-700">
-{`cd /Users/xiaokang/时空数据挖掘/2025AAAI-Mt-Link-main
-./.venv310/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --app-dir backend_v2`}
-          </pre>
+          <p className="mt-4 text-sm leading-6 text-rose-900">
+            Reload the page to retry. If the problem persists, check that the model and data
+            files are reachable.
+          </p>
         </div>
       </main>
     );

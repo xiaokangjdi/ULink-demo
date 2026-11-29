@@ -1,8 +1,8 @@
 /**
- * Response types of the v2 backend.
+ * Response types of the demo.
  *
  * Every number shown in the UI originates from one of these payloads: either a
- * result file read by the backend or the score of a real forward pass. The UI
+ * result file or the score of a real forward pass. The UI
  * never computes a metric of its own and never substitutes a placeholder value.
  */
 
@@ -489,7 +489,7 @@ export interface ExperimentPayload {
   combo_id: string;
   label: string;
   kind: string;
-  /** Usually a SourceInfo object; the backend also emits plain-string notes. */
+  /** Usually a SourceInfo object; the payload also allows plain-string notes. */
   source: Record<string, SourceInfo | string>;
   runs: ExperimentRun[];
   metrics: Record<string, MetricBlock>;

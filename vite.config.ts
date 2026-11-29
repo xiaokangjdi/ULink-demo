@@ -1,11 +1,10 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// The /api proxy target is overridable so a second dev server can point at the
-// isolated temporary TW-FS experiment backend (:8010) without changing the
-// default behaviour. Default stays :8000 (the original demo backend).
+// The /api proxy is only used by the optional local inference service; the
+// public demo runs entirely in the browser and never calls it.
 //   default              -> http://127.0.0.1:8000
-//   MTLINK_API_TARGET=... -> e.g. http://127.0.0.1:8010
+//   MTLINK_API_TARGET=... -> override the target for local development
 const apiTarget = process.env.MTLINK_API_TARGET || "http://127.0.0.1:8000";
 
 export default defineConfig({

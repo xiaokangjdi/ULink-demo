@@ -17,7 +17,7 @@ interface AttentionHeatmapProps {
  *
  * The two directions come straight from `prediction.attention`; the axis lengths
  * are the real trajectory lengths, so a 400 x 199 Twitter/Foursquare pair renders
- * a 400 x 199 grid. Very large matrices are block-mean reduced by the backend to
+ * a 400 x 199 grid. Very large matrices are block-mean reduced before display to
  * keep the payload small; when that happens the UI says so explicitly instead of
  * pretending the grid is the full resolution.
  */

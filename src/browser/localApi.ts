@@ -1,8 +1,8 @@
 /**
- * Local, no-backend implementation of the API functions used by the demo.
+ * Local implementation of the API functions used by the browser-only demo.
  *
  * It reads public/browser-data shards and runs public/browser-models ONNX files
- * in a Web Worker. Response objects intentionally mirror the FastAPI payloads so
+ * in a Web Worker. Response objects intentionally mirror the HTTP payloads so
  * the existing UI components do not need a second data model.
  */
 import type {

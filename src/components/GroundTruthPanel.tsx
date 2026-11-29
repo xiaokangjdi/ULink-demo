@@ -59,8 +59,8 @@ export default function GroundTruthPanel({ result }: { result: MatchResponse }) 
       </header>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <Field label={`Twitter user (${result.platform_a.name})`} value={String(result.platform_a.user.user_id)} />
-        <Field label={`Foursquare user (${result.platform_b.name})`} value={String(result.platform_b.user.user_id)} />
+        <Field label={`${result.platform_a.name} user`} value={String(result.platform_a.user.user_id)} />
+        <Field label={`${result.platform_b.name} user`} value={String(result.platform_b.user.user_id)} />
 
         <Field
           label="Model score"

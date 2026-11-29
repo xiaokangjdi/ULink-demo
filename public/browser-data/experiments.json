@@ -4,19 +4,19 @@
     "source": {
       "summary": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/isp_wb_last_experiment_results.json"
+        "path": "result_isp_wb/isp_wb_last_experiment_results.json"
       },
       "last_run_test_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/test_metrics.json"
+        "path": "result_isp_wb/test_metrics.json"
       },
       "train_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/train_metrics.json"
+        "path": "result_isp_wb/train_metrics.json"
       },
       "run_directory": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb",
+        "path": "result_isp_wb",
         "kind": "directory",
         "files": [
           ".DS_Store",
@@ -230,32 +230,32 @@
     "curve_images": {
       "loss": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/loss.png",
+        "path": "result_isp_wb/loss.png",
         "kind": "file"
       },
       "accuracy": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/accuracy.png",
+        "path": "result_isp_wb/accuracy.png",
         "kind": "file"
       },
       "precision": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/precision.png",
+        "path": "result_isp_wb/precision.png",
         "kind": "file"
       },
       "recall": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/recall.png",
+        "path": "result_isp_wb/recall.png",
         "kind": "file"
       },
       "f1": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/f1_score.png",
+        "path": "result_isp_wb/f1_score.png",
         "kind": "file"
       },
       "auc": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/auc.png",
+        "path": "result_isp_wb/auc.png",
         "kind": "file"
       }
     },
@@ -264,7 +264,7 @@
     "provenance": "Reproduced in this project. Values are read verbatim from the files listed in 'source' and are never recomputed by the API.",
     "label": "ISP - Weibo",
     "checkpoint": {
-      "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_isp_wb/temp/isp_wb_454_checkpoint.pt",
+      "path": "result_isp_wb/temp/isp_wb_454_checkpoint.pt",
       "exists": true,
       "seed": "454",
       "loaded": true
@@ -328,7 +328,7 @@
         "venue": "AAAI-25 (Thirty-Ninth AAAI Conference on Artificial Intelligence), 2025",
         "pages": "12999-13007",
         "official_code": "https://github.com/DrivenA/MT-Link",
-        "local_pdf": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/15745-YanZ.pdf"
+        "local_pdf": "AAAI-25 paper, doi:10.1609/aaai.v39i12.33418"
       },
       "protocol": {
         "metrics": "Macro-Precision, Macro-Recall, Macro-F1 and AUC, all reported in percent.",
@@ -441,19 +441,19 @@
     "source": {
       "summary": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/tw_fs_last_experiment_results.json"
+        "path": "result_tw_fs/tw_fs_last_experiment_results.json"
       },
       "last_run_test_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/test_metrics.json"
+        "path": "result_tw_fs/test_metrics.json"
       },
       "train_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/train_metrics.json"
+        "path": "result_tw_fs/train_metrics.json"
       },
       "run_directory": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs",
+        "path": "result_tw_fs",
         "kind": "directory",
         "files": [
           ".DS_Store",
@@ -663,32 +663,32 @@
     "curve_images": {
       "loss": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/loss.png",
+        "path": "result_tw_fs/loss.png",
         "kind": "file"
       },
       "accuracy": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/accuracy.png",
+        "path": "result_tw_fs/accuracy.png",
         "kind": "file"
       },
       "precision": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/precision.png",
+        "path": "result_tw_fs/precision.png",
         "kind": "file"
       },
       "recall": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/recall.png",
+        "path": "result_tw_fs/recall.png",
         "kind": "file"
       },
       "f1": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/f1_score.png",
+        "path": "result_tw_fs/f1_score.png",
         "kind": "file"
       },
       "auc": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/auc.png",
+        "path": "result_tw_fs/auc.png",
         "kind": "file"
       }
     },
@@ -697,7 +697,7 @@
     "provenance": "Reproduced in this project. Values are read verbatim from the files listed in 'source' and are never recomputed by the API.",
     "label": "Twitter - Foursquare",
     "checkpoint": {
-      "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fs/temp/tw_fs_454_checkpoint.pt",
+      "path": "result_tw_fs/temp/tw_fs_454_checkpoint.pt",
       "exists": true,
       "seed": "454",
       "loaded": true
@@ -761,7 +761,7 @@
         "venue": "AAAI-25 (Thirty-Ninth AAAI Conference on Artificial Intelligence), 2025",
         "pages": "12999-13007",
         "official_code": "https://github.com/DrivenA/MT-Link",
-        "local_pdf": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/15745-YanZ.pdf"
+        "local_pdf": "AAAI-25 paper, doi:10.1609/aaai.v39i12.33418"
       },
       "protocol": {
         "metrics": "Macro-Precision, Macro-Recall, Macro-F1 and AUC, all reported in percent.",
@@ -874,19 +874,19 @@
     "source": {
       "summary": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/tw_fb_last_experiment_results.json"
+        "path": "result_tw_fb/tw_fb_last_experiment_results.json"
       },
       "last_run_test_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/test_metrics.json"
+        "path": "result_tw_fb/test_metrics.json"
       },
       "train_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/train_metrics.json"
+        "path": "result_tw_fb/train_metrics.json"
       },
       "run_directory": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb",
+        "path": "result_tw_fb",
         "kind": "directory",
         "files": [
           "accuracy.png",
@@ -1087,32 +1087,32 @@
     "curve_images": {
       "loss": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/loss.png",
+        "path": "result_tw_fb/loss.png",
         "kind": "file"
       },
       "accuracy": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/accuracy.png",
+        "path": "result_tw_fb/accuracy.png",
         "kind": "file"
       },
       "precision": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/precision.png",
+        "path": "result_tw_fb/precision.png",
         "kind": "file"
       },
       "recall": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/recall.png",
+        "path": "result_tw_fb/recall.png",
         "kind": "file"
       },
       "f1": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/f1_score.png",
+        "path": "result_tw_fb/f1_score.png",
         "kind": "file"
       },
       "auc": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/auc.png",
+        "path": "result_tw_fb/auc.png",
         "kind": "file"
       }
     },
@@ -1121,7 +1121,7 @@
     "provenance": "Reproduced in this project. Values are read verbatim from the files listed in 'source' and are never recomputed by the API.",
     "label": "Twitter - Facebook",
     "checkpoint": {
-      "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_tw_fb/temp/tw_fb_454_checkpoint.pt",
+      "path": "result_tw_fb/temp/tw_fb_454_checkpoint.pt",
       "exists": true,
       "seed": "454",
       "loaded": true
@@ -1185,7 +1185,7 @@
         "venue": "AAAI-25 (Thirty-Ninth AAAI Conference on Artificial Intelligence), 2025",
         "pages": "12999-13007",
         "official_code": "https://github.com/DrivenA/MT-Link",
-        "local_pdf": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/15745-YanZ.pdf"
+        "local_pdf": "AAAI-25 paper, doi:10.1609/aaai.v39i12.33418"
       },
       "protocol": {
         "metrics": "Macro-Precision, Macro-Recall, Macro-F1 and AUC, all reported in percent.",
@@ -1298,19 +1298,19 @@
     "source": {
       "summary": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/fs_fb_last_experiment_results.json"
+        "path": "result_fs_fb/fs_fb_last_experiment_results.json"
       },
       "last_run_test_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/test_metrics.json"
+        "path": "result_fs_fb/test_metrics.json"
       },
       "train_metrics": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/train_metrics.json"
+        "path": "result_fs_fb/train_metrics.json"
       },
       "run_directory": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb",
+        "path": "result_fs_fb",
         "kind": "directory",
         "files": [
           "accuracy.png",
@@ -1507,32 +1507,32 @@
     "curve_images": {
       "loss": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/loss.png",
+        "path": "result_fs_fb/loss.png",
         "kind": "file"
       },
       "accuracy": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/accuracy.png",
+        "path": "result_fs_fb/accuracy.png",
         "kind": "file"
       },
       "precision": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/precision.png",
+        "path": "result_fs_fb/precision.png",
         "kind": "file"
       },
       "recall": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/recall.png",
+        "path": "result_fs_fb/recall.png",
         "kind": "file"
       },
       "f1": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/f1_score.png",
+        "path": "result_fs_fb/f1_score.png",
         "kind": "file"
       },
       "auc": {
         "available": true,
-        "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/auc.png",
+        "path": "result_fs_fb/auc.png",
         "kind": "file"
       }
     },
@@ -1541,7 +1541,7 @@
     "provenance": "Reproduced in this project. Values are read verbatim from the files listed in 'source' and are never recomputed by the API.",
     "label": "Foursquare - Facebook",
     "checkpoint": {
-      "path": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/MT-LInk_improved\u5b9e\u9a8c\u7ed3\u679c/result_fs_fb/temp/fs_fb_454_checkpoint.pt",
+      "path": "result_fs_fb/temp/fs_fb_454_checkpoint.pt",
       "exists": true,
       "seed": "454",
       "loaded": true
@@ -1605,7 +1605,7 @@
         "venue": "AAAI-25 (Thirty-Ninth AAAI Conference on Artificial Intelligence), 2025",
         "pages": "12999-13007",
         "official_code": "https://github.com/DrivenA/MT-Link",
-        "local_pdf": "/Users/xiaokang/\u65f6\u7a7a\u6570\u636e\u6316\u6398/15745-YanZ.pdf"
+        "local_pdf": "AAAI-25 paper, doi:10.1609/aaai.v39i12.33418"
       },
       "protocol": {
         "metrics": "Macro-Precision, Macro-Recall, Macro-F1 and AUC, all reported in percent.",

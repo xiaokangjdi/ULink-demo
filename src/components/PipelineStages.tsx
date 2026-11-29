@@ -34,10 +34,10 @@ function detailFor(stage: PipelineStage): string {
 }
 
 /**
- * Live state of the six MT-Link modules.
+ * Live state of the six model modules.
  *
  * The steps are driven by the `pipeline` array of the actual response, so a
- * completed step means the backend really captured that module's output tensor.
+ * completed step means the inference worker really captured that module's output tensor.
  * Before a request the stages are shown as pending rather than animating a fake
  * progress sequence.
  */

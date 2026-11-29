@@ -1,5 +1,5 @@
 /**
- * Static browser data access for the no-backend build.
+ * Static browser data access for the browser-only build.
  *
  * Data is exported by browser_onnx/export_static_data.py:
  *   public/browser-data/users/{platform}.json
@@ -199,7 +199,7 @@ export function toSummary(record: LocalUserRecord, locSize: number): UserSummary
   };
 }
 
-/** Same spread sample the backend uses for the map preview (display only). */
+/** Same spread sample the demo uses for the map preview (display only). */
 export function toPreview(record: LocalUserRecord, limit = 300): TrajectoryStep[] {
   if (!record.n) return [];
   if (record.n <= limit) {

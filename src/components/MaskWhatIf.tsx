@@ -19,7 +19,7 @@ interface MaskWhatIfProps {
 /**
  * Live mask-ratio what-if.
  *
- * Every slider change runs a real forward pass on the backend with
+ * Every slider change runs a real forward pass in the inference worker with
  * `mask_ratio` set on the checkpoint's AttentionGuidedMaskStrategy. The runtime
  * restores the checkpoint value in a `finally` block, so this panel can never
  * silently change the default model for another request. The displayed score is

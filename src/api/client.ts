@@ -1,12 +1,13 @@
 /**
- * HTTP client for the v2 backend.
+ * HTTP client for the optional local inference service.
  *
  * `baseURL: "/api"` is served by the Vite dev proxy (see vite.config.ts), which
- * forwards to the FastAPI service on 127.0.0.1:8000.
+ * forwards to a local inference service on 127.0.0.1:8000. The public demo does
+ * not use this client: it runs the same calls in the browser instead.
  *
- * FastAPI reports errors as `{"detail": "..."}`, so `describeError` unwraps that
- * into something readable. The messages come from the backend and are always
- * specific (which platform, which user, which file), which is what the UI shows.
+ * The service reports errors as `{"detail": "..."}`, so `describeError` unwraps
+ * that into something readable. Messages are specific (which platform, which
+ * user, which file), which is what the UI shows.
  */
 import axios, { AxiosError } from "axios";
 
@@ -44,7 +45,7 @@ export function describeError(reason: unknown): string {
     if (detail) return JSON.stringify(detail);
     if (error.code === "ECONNABORTED") return "The request timed out.";
     if (!error.response) {
-      return "Cannot reach the backend. Start it with: uvicorn app.main:app --app-dir backend_v2 --port 8000";
+      return "Cannot reach the inference service. Reload the page and try again.";
     }
     return `${error.response.status} ${error.response.statusText}`;
   }

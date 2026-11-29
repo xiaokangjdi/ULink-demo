@@ -58,7 +58,7 @@ const cellValue = (matrix: AttentionMatrix | null, aStep: number, bStep: number)
  * evidence: event geometry, normalized shape, top attention links, and provenance.
  *
  * Everything shown here is read from the response already on screen. When the
- * attention matrix is block-reduced by the backend, the token labels are marked as
+ * attention matrix is block-reduced before display, the token labels are marked as
  * blocks rather than pretending the cell is full resolution.
  */
 export default function MatchInspector({
