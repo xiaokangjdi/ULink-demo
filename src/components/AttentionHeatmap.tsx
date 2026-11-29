@@ -78,7 +78,7 @@ export default function AttentionHeatmap({
       visualMap: {
         min,
         max,
-        calculable: true,
+        calculable: false,
         orient: "vertical",
         right: 4,
         top: "center",
