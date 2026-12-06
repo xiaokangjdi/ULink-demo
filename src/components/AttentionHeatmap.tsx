@@ -31,6 +31,7 @@ export default function AttentionHeatmap({
   const matrix = direction === "a_to_b" ? attention.a_to_b : attention.b_to_a;
   const source = direction === "a_to_b" ? platformAName : platformBName;
   const target = direction === "a_to_b" ? platformBName : platformAName;
+  const stride = matrix.downsampled ? Math.max(1, matrix.stride || 1) : 1;
 
   const option = useMemo(() => {
     const rows = matrix.values.length;
@@ -55,8 +56,11 @@ export default function AttentionHeatmap({
     return {
       tooltip: {
         position: "top",
-        formatter: (params: { value: [number, number, number] }) =>
-          `${source} token #${params.value[1]} → ${target} token #${params.value[0]}<br/>attention: ${params.value[2]}`,
+        formatter: (params: { value: [number, number, number] }) => {
+          const sourceStep = params.value[1] * stride + 1;
+          const targetStep = params.value[0] * stride + 1;
+          return `${source} token #${sourceStep} → ${target} token #${targetStep}<br/>attention: ${params.value[2]}`;
+        },
       },
       grid: { left: 62, right: 46, top: 34, bottom: 62 },
       xAxis: {
@@ -64,7 +68,7 @@ export default function AttentionHeatmap({
         name: `${target} trajectory token`,
         nameLocation: "middle",
         nameGap: 36,
-        data: Array.from({ length: columns }, (_, index) => index),
+        data: Array.from({ length: columns }, (_, index) => index * stride + 1),
         axisLabel: { fontSize: 10 },
       },
       yAxis: {
@@ -72,7 +76,7 @@ export default function AttentionHeatmap({
         name: `${source} trajectory token`,
         nameLocation: "middle",
         nameGap: 46,
-        data: Array.from({ length: rows }, (_, index) => index),
+        data: Array.from({ length: rows }, (_, index) => index * stride + 1),
         axisLabel: { fontSize: 10 },
       },
       visualMap: {
@@ -96,7 +100,7 @@ export default function AttentionHeatmap({
         },
       ],
     };
-  }, [matrix, source, target]);
+  }, [matrix, source, target, stride]);
 
   return (
     <div className="fade-in">
@@ -139,8 +143,8 @@ export default function AttentionHeatmap({
                 click: (params: { value?: [number, number, number] }) => {
                   const value = params.value;
                   if (!value) return;
-                  const columnToken = Number(value[0]);
-                  const rowToken = Number(value[1]);
+                  const columnToken = Number(value[0]) * stride;
+                  const rowToken = Number(value[1]) * stride;
                   if (!Number.isFinite(columnToken) || !Number.isFinite(rowToken)) return;
                   if (direction === "a_to_b") onFocusTokens(rowToken, columnToken);
                   else onFocusTokens(columnToken, rowToken);

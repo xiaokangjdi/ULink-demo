@@ -494,7 +494,7 @@ export default function EvidenceLab({
                   onClick={() => toggleM(index)}
                   onMouseEnter={() => onHoverM?.(index)}
                   onMouseLeave={() => onHoverM?.(null)}
-                  title={`A #${link.aStep} (loc ${link.aLoc ?? "—"}) ↔ B #${link.bStep} (loc ${link.bLoc ?? "—"}) · attention ${link.weight.toFixed(5)}${cIndex !== undefined ? ` · ${match?.exact ? "same check-in pair as" : "both sides within 3 h / 5 km of"} C${cIndex + 1}` : ""}`}
+                  title={`A #${link.aStep} (loc ${link.aLoc ?? "—"}) ↔ B #${link.bStep} (loc ${link.bLoc ?? "—"}) · max(A→B, B→A) = ${link.weight.toFixed(5)} · selected direction ${link.direction === "a_to_b" ? "A→B" : "B→A"}${cIndex !== undefined ? ` · ${match?.exact ? "same check-in pair as" : "both sides within 3 h / 5 km of"} C${cIndex + 1}` : ""}`}
                   className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold tabular-nums transition ${
                     active
                       ? "border-amber-400 bg-amber-100 text-amber-900"
