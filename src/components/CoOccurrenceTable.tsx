@@ -57,7 +57,7 @@ export default function CoOccurrenceTable({
 
       <p className="mt-1 text-[11px] leading-4 text-slate-400">
         A pair counts as a co-occurrence when a {platformAName} check-in and a {platformBName} check-in
-        fall in the same {timeUnitLabel} and are within 2 km of each other — the demo&apos;s
+        fall in the same {timeUnitLabel} and are within 4 km of each other — the demo&apos;s
         operational rule for the paper&apos;s spatio-temporal co-occurrence point. Hover a row to
         highlight both check-ins on the map;
         click to pin the pair and fly to it; use <span className="font-semibold">Why?</span> for the
@@ -69,7 +69,7 @@ export default function CoOccurrenceTable({
       {pairs.length === 0 ? (
         <p className="mt-3 rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-4 text-xs leading-5 text-slate-500">
           These two users share no co-occurrence point: no check-in of {platformAName} falls in the same{" "}
-          {timeUnitLabel} within 2 km of a check-in of {platformBName}.
+          {timeUnitLabel} within 4 km of a check-in of {platformBName}.
         </p>
       ) : (
         <div className="scroll-thin mt-3 max-h-[280px] overflow-x-auto overflow-y-auto rounded-xl border border-blue-100">

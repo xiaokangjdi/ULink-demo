@@ -447,9 +447,9 @@ export default function MatchPage() {
 
   /**
    * Spatio-temporal co-occurrence points: a check-in of A and a check-in of B that fall
-   * in the same time bucket and within 2 km of each other. This is the paper's
-   * definition, and it is computed here so that both maps can label the same pair with
-   * the same `C{n}` number and the table can list them.
+   * within a three-hour window and within 4 km of each other. This is the demo's
+   * operational rule (the paper only says "same time and place"), and it is computed
+   * here so that both maps can label the same pair with the same `C{n}` number.
    */
   const { coPairs, timeUnitLabel } = useMemo(() => {
     if (!detailA || !detailB || !detailA.preview.length || !detailB.preview.length) {
@@ -461,8 +461,8 @@ export default function MatchPage() {
     );
     // Unix seconds for the XSiteTraj platforms, hour slots for ISP/Weibo.
     const looksLikeSeconds = maxSlot > 1e8;
-    const tolerance = looksLikeSeconds ? 3600 : 0;
-    const unit = looksLikeSeconds ? "hour" : "hour slot";
+    const tolerance = looksLikeSeconds ? 3 * 3600 : 3;
+    const unit = "3-hour window";
 
     const metres = (lon1: number, lat1: number, lon2: number, lat2: number) => {
       const meanLat = ((lat1 + lat2) / 2) * (Math.PI / 180);
@@ -477,7 +477,7 @@ export default function MatchPage() {
         if (Math.abs(a.timestamp - b.timestamp) > tolerance) continue;
         if (a.lon === null || a.lat === null || b.lon === null || b.lat === null) continue;
         const distanceM = metres(a.lon, a.lat, b.lon, b.lat);
-        if (distanceM > 2000) continue;
+        if (distanceM > 4000) continue;
         found.push({
           index: found.length,
           slot: a.timestamp,

@@ -268,7 +268,7 @@ export interface CoOccurrenceSide {
 
 /**
  * One spatio-temporal co-occurrence point: a check-in of platform A and a check-in
- * of platform B that fall in the same time bucket and within 2 km of each other.
+ * of platform B that fall in the same 3-hour window and within 4 km of each other.
  * The same `index` is drawn as `C{index+1}` on both maps.
  */
 export interface CoOccurrencePair {

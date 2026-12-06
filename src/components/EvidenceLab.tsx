@@ -33,7 +33,7 @@ const validPoints = (steps: TrajectoryStep[]) =>
       step.lon !== null && step.lat !== null,
   );
 
-/** Same co-occurrence definition as MatchPage: same time bucket + within 2 km. */
+/** Same co-occurrence definition as MatchPage: 3-hour window + within 4 km. */
 const computePairs = (detailA: UserDetail, detailB: UserDetail): CoOccurrencePair[] => {
   const aPoints = validPoints(detailA.preview);
   const bPoints = validPoints(detailB.preview);
@@ -42,7 +42,7 @@ const computePairs = (detailA: UserDetail, detailB: UserDetail): CoOccurrencePai
     ...aPoints.map((step) => step.timestamp),
     ...bPoints.map((step) => step.timestamp),
   );
-  const tolerance = maxSlot > 1e8 ? 3600 : 0;
+  const tolerance = maxSlot > 1e8 ? 3 * 3600 : 3;
   const metres = (lon1: number, lat1: number, lon2: number, lat2: number) => {
     const meanLat = ((lat1 + lat2) / 2) * (Math.PI / 180);
     const dx = (lon2 - lon1) * 111.32 * Math.cos(meanLat);
@@ -54,7 +54,7 @@ const computePairs = (detailA: UserDetail, detailB: UserDetail): CoOccurrencePai
     for (const b of bPoints) {
       if (Math.abs(a.timestamp - b.timestamp) > tolerance) continue;
       const distanceM = metres(a.lon, a.lat, b.lon, b.lat);
-      if (distanceM > 2000) continue;
+      if (distanceM > 4000) continue;
       found.push({
         index: found.length,
         slot: a.timestamp,
