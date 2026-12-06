@@ -2,7 +2,7 @@ import { LoaderCircle, MinusCircle, RotateCcw, Sparkles, Trash2 } from "lucide-r
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { describeError, matchPair } from "../api/client";
-import type { AttentionLink } from "../lib/attention";
+import type { AttentionLink, AttentionMatch } from "../lib/attention";
 import type {
   CoOccurrencePair,
   MatchResponse,
@@ -19,8 +19,8 @@ interface EvidenceLabProps {
   selectedPair: number | null;
   baseline: MatchResponse | null;
   attentionLinks: AttentionLink[];
-  /** M index -> C index, when the top-attention pair is also a manual C point. */
-  matchedCByM: Map<number, number>;
+  /** M index -> exact or both-side-soft C correspondence. */
+  matchedCByM: Map<number, AttentionMatch>;
   highlightedM?: number | null;
   onHoverM?: (index: number | null) => void;
   onRemoveChange?: (removed: { a: number[]; b: number[] } | null) => void;
@@ -485,7 +485,8 @@ export default function EvidenceLab({
             {attentionLinks.map((link, index) => {
               const active = selectedM.has(index);
               const focused = highlightedM === index;
-              const cIndex = matchedCByM.get(index);
+              const match = matchedCByM.get(index);
+              const cIndex = match?.cIndex;
               return (
                 <button
                   key={`${link.aStep}-${link.bStep}-${index}`}
@@ -493,7 +494,7 @@ export default function EvidenceLab({
                   onClick={() => toggleM(index)}
                   onMouseEnter={() => onHoverM?.(index)}
                   onMouseLeave={() => onHoverM?.(null)}
-                  title={`A #${link.aStep} (loc ${link.aLoc ?? "—"}) ↔ B #${link.bStep} (loc ${link.bLoc ?? "—"}) · attention ${link.weight.toFixed(5)}${cIndex !== undefined ? ` · also C${cIndex + 1}` : ""}`}
+                  title={`A #${link.aStep} (loc ${link.aLoc ?? "—"}) ↔ B #${link.bStep} (loc ${link.bLoc ?? "—"}) · attention ${link.weight.toFixed(5)}${cIndex !== undefined ? ` · ${match?.exact ? "same check-in pair as" : "both sides within 3 h / 5 km of"} C${cIndex + 1}` : ""}`}
                   className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold tabular-nums transition ${
                     active
                       ? "border-amber-400 bg-amber-100 text-amber-900"
@@ -506,8 +507,14 @@ export default function EvidenceLab({
                   </span>
                   <span className="text-[9px] font-normal text-slate-400">{link.weight.toFixed(4)}</span>
                   {cIndex !== undefined ? (
-                    <span className="rounded bg-emerald-50 px-1 py-0.5 text-[8px] font-bold text-emerald-700">
-                      C{cIndex + 1}
+                    <span
+                      className={`rounded px-1 py-0.5 text-[8px] font-bold ${
+                        match?.exact
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-sky-50 text-sky-700"
+                      }`}
+                    >
+                      {match?.exact ? `C${cIndex + 1}` : `≈C${cIndex + 1}`}
                     </span>
                   ) : (
                     <span className="text-[8px] font-normal text-slate-300">no C</span>

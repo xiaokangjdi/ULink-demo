@@ -16,7 +16,7 @@ import UserPicker from "../components/UserPicker";
 import UserSummaryCard from "../components/UserSummaryCard";
 import { describeError, getHealth, getPairs, getSuggestedPairs, getUserDetail, matchPair } from "../api/client";
 import { curatedFor } from "../data/curatedPairs";
-import { topAttentionLinks } from "../lib/attention";
+import { topAttentionLinks, type AttentionMatch } from "../lib/attention";
 import { formatCount, formatMs, formatScore } from "../lib/format";
 import type {
   CoOccurrencePair,
@@ -523,19 +523,75 @@ export default function MatchPage() {
     [result, detailA, detailB, attentionTarget],
   );
 
-  /** C index -> M index and M index -> C index for pairs that are exactly the same. */
+  /**
+   * C <-> M links. Exact means the same two check-in steps. Soft (≈) means both
+   * the A side and the B side are within 3 h / 5 km of a C point; a single-side
+   * neighbourhood is deliberately not enough.
+   */
   const attentionMatches = useMemo(() => {
-    const byM = new Map<number, number>();
-    const byC = new Map<number, number>();
-    attentionTopLinks.forEach((link, mIndex) => {
-      const cIndex = coPairs.findIndex(
-        (pair) => pair.a.step === link.aStep && pair.b.step === link.bStep,
-      );
-      if (cIndex >= 0) {
-        byM.set(mIndex, cIndex);
-        byC.set(cIndex, mIndex);
+    const byM = new Map<number, AttentionMatch>();
+    const byC = new Map<number, AttentionMatch>();
+    if (!attentionTopLinks.length || !coPairs.length) return { byM, byC };
+
+    const allTimes = [
+      ...attentionTopLinks.flatMap((link) => [link.aTimestamp, link.bTimestamp]),
+      ...coPairs.flatMap((pair) => [pair.a.slot, pair.b.slot]),
+    ].filter((value): value is number => value !== null);
+    const timeTolerance = Math.max(...allTimes) > 1e8 ? 3 * 3600 : 3;
+    const metres = (lon1: number, lat1: number, lon2: number, lat2: number) => {
+      const meanLat = ((lat1 + lat2) / 2) * (Math.PI / 180);
+      const dx = (lon2 - lon1) * 111.32 * Math.cos(meanLat);
+      const dy = (lat2 - lat1) * 110.57;
+      return Math.sqrt(dx * dx + dy * dy) * 1000;
+    };
+
+    for (const [mIndex, link] of attentionTopLinks.entries()) {
+      let best: { match: AttentionMatch; score: number } | null = null;
+      for (const [cIndex, pair] of coPairs.entries()) {
+        const exact = pair.a.step === link.aStep && pair.b.step === link.bStep;
+        if (!exact) {
+          if (
+            link.aTimestamp === null ||
+            link.bTimestamp === null ||
+            link.aLon === null ||
+            link.aLat === null ||
+            link.bLon === null ||
+            link.bLat === null ||
+            pair.a.lon === null ||
+            pair.a.lat === null ||
+            pair.b.lon === null ||
+            pair.b.lat === null
+          ) {
+            continue;
+          }
+          const timeA = Math.abs(link.aTimestamp - pair.a.slot);
+          const timeB = Math.abs(link.bTimestamp - pair.b.slot);
+          const distA = metres(link.aLon, link.aLat, pair.a.lon, pair.a.lat);
+          const distB = metres(link.bLon, link.bLat, pair.b.lon, pair.b.lat);
+          if (timeA > timeTolerance || timeB > timeTolerance || distA > 5000 || distB > 5000) {
+            continue;
+          }
+          const score = Math.max(
+            timeA / timeTolerance,
+            timeB / timeTolerance,
+            distA / 5000,
+            distB / 5000,
+          );
+          if (!best || score < best.score) {
+            best = { match: { mIndex, cIndex, exact: false }, score };
+          }
+          continue;
+        }
+        // Exact beats any soft neighbourhood.
+        if (!best || !best.match.exact) {
+          best = { match: { mIndex, cIndex, exact: true }, score: 0 };
+        }
       }
-    });
+      if (!best) continue;
+      byM.set(mIndex, best.match);
+      const forC = byC.get(best.match.cIndex);
+      if (!forC || (best.match.exact && !forC.exact)) byC.set(best.match.cIndex, best.match);
+    }
     return { byM, byC };
   }, [attentionTopLinks, coPairs]);
 
@@ -543,7 +599,7 @@ export default function MatchPage() {
   const highlightCoPair = useCallback(
     (index: number | null) => {
       setHighlightedPair(index);
-      setHighlightedAttention(index === null ? null : attentionMatches.byC.get(index) ?? null);
+      setHighlightedAttention(index === null ? null : attentionMatches.byC.get(index)?.mIndex ?? null);
     },
     [attentionMatches],
   );
@@ -552,7 +608,7 @@ export default function MatchPage() {
   const highlightMPoint = useCallback(
     (index: number | null) => {
       setHighlightedAttention(index);
-      setHighlightedPair(index === null ? null : attentionMatches.byM.get(index) ?? null);
+      setHighlightedPair(index === null ? null : attentionMatches.byM.get(index)?.cIndex ?? null);
     },
     [attentionMatches],
   );
@@ -562,7 +618,7 @@ export default function MatchPage() {
     (index: number) => {
       setFocusedPair(index);
       setHighlightedPair(index);
-      setHighlightedAttention(attentionMatches.byC.get(index) ?? null);
+      setHighlightedAttention(attentionMatches.byC.get(index)?.mIndex ?? null);
     },
     [attentionMatches],
   );

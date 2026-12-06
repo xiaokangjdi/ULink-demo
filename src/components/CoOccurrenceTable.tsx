@@ -1,6 +1,7 @@
 import { Link2, Sparkles } from "lucide-react";
 
 import { formatCount } from "../lib/format";
+import type { AttentionMatch } from "../lib/attention";
 import type { CoOccurrencePair } from "../types";
 
 interface CoOccurrenceTableProps {
@@ -11,8 +12,8 @@ interface CoOccurrenceTableProps {
   highlightedPair: number | null;
   /** Pinned row; survives the map scroll and mouse-leave that follows a row click. */
   focusedPair?: number | null;
-  /** C index -> top-attention M index, when the same check-in pair is both. */
-  matchedMByC?: Map<number, number>;
+  /** C index -> exact or both-side-soft M correspondence. */
+  matchedMByC?: Map<number, AttentionMatch>;
   highlightedM?: number | null;
   onHighlight: (index: number | null) => void;
   /** Optional click-to-pin; the map flies to the pair and keeps it highlighted. */
@@ -61,9 +62,9 @@ export default function CoOccurrenceTable({
         operational rule for the paper&apos;s spatio-temporal co-occurrence point. Hover a row to
         highlight both check-ins on the map;
         click to pin the pair and fly to it; use <span className="font-semibold">Why?</span> for the
-        evidence drawer. The <span className="font-semibold text-amber-700">M</span> badge marks the same
-        check-in pair when it is also among the top attention cells below; hovering either side
-        highlights both.
+        evidence drawer. The <span className="font-semibold text-amber-700">M</span> badge marks an
+        exact attention match; <span className="font-semibold text-sky-700">≈M</span> means both the A
+        and B sides are within 3 h / 5 km of the attention pair. Hovering either side highlights both.
       </p>
 
       {pairs.length === 0 ? (
@@ -86,7 +87,8 @@ export default function CoOccurrenceTable({
             </thead>
             <tbody className="divide-y divide-blue-50">
               {pairs.map((pair) => {
-                const mIndex = matchedMByC?.get(pair.index);
+                const match = matchedMByC?.get(pair.index);
+                const mIndex = match?.mIndex;
                 const linkedActive = mIndex !== undefined && highlightedM === mIndex;
                 return (
                 <tr
@@ -135,9 +137,9 @@ export default function CoOccurrenceTable({
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                           linkedActive ? "bg-amber-500 text-white" : "bg-amber-50 text-amber-700"
                         }`}
-                        title={`Also attention top point M${mIndex + 1}`}
+                        title={`${match?.exact ? "Same check-in pair as" : "Both sides within 3 h / 5 km of"} attention top point M${mIndex + 1}`}
                       >
-                        <Sparkles size={10} /> M{mIndex + 1}
+                        <Sparkles size={10} /> {match?.exact ? `M${mIndex + 1}` : `≈M${mIndex + 1}`}
                       </span>
                     ) : (
                       <span className="text-slate-300">—</span>

@@ -2,6 +2,13 @@ import type { AttentionPayload, TokenLocation, TrajectoryStep } from "../types";
 
 export type AttentionDirection = "a_to_b" | "b_to_a" | "both";
 
+/** Exact or both-side-soft correspondence between one M cell and one C pair. */
+export interface AttentionMatch {
+  mIndex: number;
+  cIndex: number;
+  exact: boolean;
+}
+
 export interface AttentionLink {
   weight: number;
   aStep: number;
