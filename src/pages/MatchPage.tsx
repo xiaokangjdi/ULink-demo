@@ -519,6 +519,8 @@ export default function MatchPage() {
         attentionTarget,
         true,
         "both",
+        result?.mask?.a,
+        result?.mask?.b,
       ),
     [result, detailA, detailB, attentionTarget],
   );

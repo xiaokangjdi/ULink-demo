@@ -35,7 +35,8 @@ export interface AttentionLink {
  * stronger of A -> B and B -> A, which matches the symmetric model.
  *
  * When a very large matrix was reduced before display, token numbers refer to the start
- * of a reduced block.
+ * of a reduced block. Passing the baseline mask arrays keeps M cells on check-ins that
+ * the model actually retained; masked noise points are never eligible M anchors.
  */
 export function topAttentionLinks(
   attention: AttentionPayload | null | undefined,
@@ -46,6 +47,9 @@ export function topAttentionLinks(
   limit = 6,
   distinct = false,
   direction: AttentionDirection = "a_to_b",
+  /** Baseline mask arrays: 1 means the check-in is removed by the model's mask. */
+  maskA?: number[],
+  maskB?: number[],
 ): AttentionLink[] {
   if (!attention) return [];
 
@@ -62,6 +66,7 @@ export function topAttentionLinks(
     source: "a_to_b" | "b_to_a",
   ) => {
     if (!Number.isFinite(weight)) return;
+    if (maskA?.[aStep - 1] || maskB?.[bStep - 1]) return;
     const key = `${aStep}:${bStep}`;
     const previous = byPair.get(key);
     if (!previous || weight > previous.weight) {

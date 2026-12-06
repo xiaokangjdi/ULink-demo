@@ -153,8 +153,8 @@ const dropsForAttention = (
 
 /**
  * Evidence-removal lab: remove manual C points and/or attention top points M, then
- * re-run the real model on the remaining check-ins. The M chips are first-class
- * removable evidence, not just a comparison with the C table.
+ * re-run the real model on the remaining check-ins. M is selected only among
+ * check-ins retained by the baseline mask, while C keeps the raw 3h/4km rule.
  */
 export default function EvidenceLab({
   comboId,
@@ -353,9 +353,10 @@ export default function EvidenceLab({
             <MinusCircle size={15} className="text-amber-600" /> Evidence removal
           </h3>
           <p className="mt-1 text-[11px] leading-4 text-slate-400">
-            Select manual C points and/or attention top points M; the intervention removes their
+            Select manual C points and/or attention-top points M; the intervention removes their
             check-ins plus the nearby redundant check-ins (±3 h and 2 km), then re-runs the real
-            model.
+            model. M is chosen only from check-ins the baseline mask retained; C is the raw
+            3 h / 4 km rule and is not filtered by the mask.
           </p>
         </div>
         <button
