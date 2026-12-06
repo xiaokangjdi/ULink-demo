@@ -49,7 +49,7 @@ In total: 78,766 accounts and 2.47 M check-ins across five platforms. Locations 
 | Twitter–Facebook | 0.662 ± 0.008 | 0.784 ± 0.016 | 0.676 ± 0.013 | 0.858 ± 0.014 | 0.771 ± 0.019 |
 | Foursquare–Facebook | 0.620 ± 0.011 | 0.724 ± 0.019 | 0.616 ± 0.017 | 0.789 ± 0.027 | 0.712 ± 0.022 |
 
-The displayed score is the model's sigmoid output, not a calibrated probability; the 0.5 threshold is taken from the model's original evaluation code. The ground-truth label is shown for inspection only and is never an input to the model. Evidence removal drops the selected check-ins together with their nearby redundant check-ins (±3 h and 2 km), so the reported delta reflects the removal of a local cluster.
+The displayed score is the model's sigmoid output, not a calibrated probability; the 0.5 threshold is taken from the model's original evaluation code. The ground-truth label is shown for inspection only and is never an input to the model. Evidence verification drops the selected check-ins together with their nearby redundant check-ins (±3 h / 4 km), so the reported delta reflects the removal of a local cluster.
 
 ## Run locally
 

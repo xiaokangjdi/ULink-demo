@@ -78,9 +78,8 @@ const toleranceFor = (a: UserDetail, b: UserDetail) => {
     ...a.preview.map((step) => step.timestamp),
     ...b.preview.map((step) => step.timestamp),
   );
-  // Cluster mode is intentionally wider than the exact co-occurrence bucket:
-  // remove the redundant check-ins around the selected evidence too.
-  return maxSlot > 1e8 ? 3 * 3600 : 6;
+  // The removal cluster uses the same 3 h / 4 km envelope as the C rule.
+  return maxSlot > 1e8 ? 3 * 3600 : 3;
 };
 
 const metresBetween = (
@@ -107,13 +106,13 @@ const dropsFor = (
     if (pair.a.lon !== null && pair.a.lat !== null) {
       for (const point of aPoints) {
         if (Math.abs(point.timestamp - pair.slot) > tolerance) continue;
-        if (metresBetween(point, { lon: pair.a.lon, lat: pair.a.lat }) <= 2000) a.add(point.step - 1);
+        if (metresBetween(point, { lon: pair.a.lon, lat: pair.a.lat }) <= 4000) a.add(point.step - 1);
       }
     }
     if (pair.b.lon !== null && pair.b.lat !== null) {
       for (const point of bPoints) {
         if (Math.abs(point.timestamp - pair.slot) > tolerance) continue;
-        if (metresBetween(point, { lon: pair.b.lon, lat: pair.b.lat }) <= 2000) b.add(point.step - 1);
+        if (metresBetween(point, { lon: pair.b.lon, lat: pair.b.lat }) <= 4000) b.add(point.step - 1);
       }
     }
   }
@@ -138,13 +137,13 @@ const dropsForAttention = (
     if (link.aLon !== null && link.aLat !== null && link.aTimestamp !== null) {
       for (const point of aPoints) {
         if (Math.abs(point.timestamp - link.aTimestamp) > tolerance) continue;
-        if (metresBetween(point, { lon: link.aLon, lat: link.aLat }) <= 2000) a.add(point.step - 1);
+        if (metresBetween(point, { lon: link.aLon, lat: link.aLat }) <= 4000) a.add(point.step - 1);
       }
     }
     if (link.bLon !== null && link.bLat !== null && link.bTimestamp !== null) {
       for (const point of bPoints) {
         if (Math.abs(point.timestamp - link.bTimestamp) > tolerance) continue;
-        if (metresBetween(point, { lon: link.bLon, lat: link.bLat }) <= 2000) b.add(point.step - 1);
+        if (metresBetween(point, { lon: link.bLon, lat: link.bLat }) <= 4000) b.add(point.step - 1);
       }
     }
   }
@@ -152,7 +151,7 @@ const dropsForAttention = (
 };
 
 /**
- * Evidence-removal lab: remove manual C points and/or attention top points M, then
+ * Evidence-verification lab: remove manual C points and/or attention top points M, then
  * re-run the real model on the remaining check-ins. M is selected only among
  * check-ins retained by the baseline mask, while C keeps the raw 3h/4km rule.
  */
@@ -354,13 +353,13 @@ export default function EvidenceLab({
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h3 className="flex items-center gap-1.5 text-sm font-bold text-amber-900">
-            <MinusCircle size={15} className="text-amber-600" /> Evidence removal
+            <MinusCircle size={15} className="text-amber-600" /> Evidence Verification
           </h3>
           <p className="mt-1 text-[11px] leading-4 text-slate-400">
             Select manual C points and/or attention-top points M; the intervention removes their
-            check-ins plus the nearby redundant check-ins (±3 h and 2 km), then re-runs the real
-            model. M is chosen only from check-ins the baseline mask retained; C is the raw
-            3 h / 4 km rule and is not filtered by the mask.
+            check-ins plus nearby redundant check-ins (±3 h / 4 km), then re-runs the real model.
+            M is chosen only from check-ins the baseline mask retained; C is the raw 3 h / 4 km
+            rule and is not filtered by the mask.
           </p>
         </div>
         <button
