@@ -21,6 +21,11 @@ const CURATED: Record<string, Record<string, CuratedGroup>> = {
     "454": {
       positive: [
         {
+          user_a: 3067657,
+          user_b: 3067657,
+          note: 'base 0.8060 · curated quick-pick example',
+        },
+        {
           user_a: 3169571,
           user_b: 3169571,
           note: 'base 0.9768 · M-removal 0.9475 (drop 0.0292)',
@@ -66,6 +71,11 @@ const CURATED: Record<string, Record<string, CuratedGroup>> = {
     },
     "512": {
       positive: [
+        {
+          user_a: 3067657,
+          user_b: 3067657,
+          note: 'base 0.8060 · curated quick-pick example',
+        },
         {
           user_a: 3301887,
           user_b: 3301887,
@@ -113,6 +123,11 @@ const CURATED: Record<string, Record<string, CuratedGroup>> = {
     "631": {
       positive: [
         {
+          user_a: 3067657,
+          user_b: 3067657,
+          note: 'base 0.8060 · curated quick-pick example',
+        },
+        {
           user_a: 3468476,
           user_b: 3468476,
           note: 'base 0.6613 · M-removal 0.0006 (drop 0.6607)',
@@ -159,6 +174,11 @@ const CURATED: Record<string, Record<string, CuratedGroup>> = {
     "812": {
       positive: [
         {
+          user_a: 3067657,
+          user_b: 3067657,
+          note: 'base 0.8060 · curated quick-pick example',
+        },
+        {
           user_a: 3085302,
           user_b: 3085302,
           note: 'base 0.8674 · M-removal 0.827 (drop 0.0404)',
@@ -204,6 +224,11 @@ const CURATED: Record<string, Record<string, CuratedGroup>> = {
     },
     "932": {
       positive: [
+        {
+          user_a: 3067657,
+          user_b: 3067657,
+          note: 'base 0.8060 · curated quick-pick example',
+        },
         {
           user_a: 3096433,
           user_b: 3096433,
