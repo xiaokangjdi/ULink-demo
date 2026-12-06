@@ -314,6 +314,10 @@ export default function EvidenceLab({
     }
   };
 
+  const linkedCIndex =
+    highlightedM !== null && highlightedM !== undefined
+      ? matchedCByM.get(highlightedM)?.cIndex ?? null
+      : null;
   const selectedScore = singleBaseline ?? baseline?.prediction.score ?? null;
   const selectedCLabels = selectedPairs.map((pair) => `C${pair.index + 1}`);
   const selectedMLabels = [...selectedM]
@@ -415,10 +419,12 @@ export default function EvidenceLab({
                 });
                 clearResult();
               }}
-              className={`rounded-md border px-2 py-1 text-[10px] font-semibold tabular-nums ${
-                active
-                  ? "border-amber-300 bg-amber-50 text-amber-800"
-                  : "border-slate-200 bg-white text-slate-500 hover:border-amber-200"
+              className={`rounded-md border px-2 py-1 text-[10px] font-semibold tabular-nums transition ${
+                linkedCIndex === pair.index
+                  ? "border-emerald-400 bg-emerald-100 text-emerald-800 ring-2 ring-emerald-300"
+                  : active
+                    ? "border-amber-300 bg-amber-50 text-amber-800"
+                    : "border-slate-200 bg-white text-slate-500 hover:border-amber-200"
               }`}
             >
               C{pair.index + 1}

@@ -98,7 +98,7 @@ export default function CoOccurrenceTable({
                   onClick={() => onSelect?.(pair.index)}
                   className={`cursor-pointer transition-colors ${
                     highlightedPair === pair.index || focusedPair === pair.index || linkedActive
-                      ? "bg-emerald-50"
+                      ? "bg-emerald-100 ring-1 ring-inset ring-emerald-300"
                       : "hover:bg-blue-50/50"
                   }`}
                 >
