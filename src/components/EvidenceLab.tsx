@@ -495,7 +495,7 @@ export default function EvidenceLab({
                   onClick={() => toggleM(index)}
                   onMouseEnter={() => onHoverM?.(index)}
                   onMouseLeave={() => onHoverM?.(null)}
-                  title={`A #${link.aStep} (loc ${link.aLoc ?? "—"}) ↔ B #${link.bStep} (loc ${link.bLoc ?? "—"}) · max(A→B, B→A) = ${link.weight.toFixed(5)} · selected direction ${link.direction === "a_to_b" ? "A→B" : "B→A"}${cIndex !== undefined ? ` · ${match?.exact ? "same check-in pair as" : "both sides within 3 h / 5 km of"} C${cIndex + 1}` : ""}`}
+                  title={`A #${link.aStep} (loc ${link.aLoc ?? "—"}) ↔ B #${link.bStep} (loc ${link.bLoc ?? "—"}) · max(A→B, B→A) = ${link.weight.toFixed(5)} · selected direction ${link.direction === "a_to_b" ? "A→B" : "B→A"}${cIndex !== undefined ? ` · ${match?.kind === "exact" ? "same pair as" : match?.kind === "shared" ? "shares one check-in with" : "all four check-ins within 3 h / 4 km of"} C${cIndex + 1}` : ""}`}
                   className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-semibold tabular-nums transition ${
                     active
                       ? "border-amber-400 bg-amber-100 text-amber-900"
@@ -508,14 +508,8 @@ export default function EvidenceLab({
                   </span>
                   <span className="text-[9px] font-normal text-slate-400">{link.weight.toFixed(4)}</span>
                   {cIndex !== undefined ? (
-                    <span
-                      className={`rounded px-1 py-0.5 text-[8px] font-bold ${
-                        match?.exact
-                          ? "bg-emerald-50 text-emerald-700"
-                          : "bg-sky-50 text-sky-700"
-                      }`}
-                    >
-                      {match?.exact ? `C${cIndex + 1}` : `≈C${cIndex + 1}`}
+                    <span className="rounded bg-emerald-50 px-1 py-0.5 text-[8px] font-bold text-emerald-700">
+                      C{cIndex + 1}
                     </span>
                   ) : (
                     <span className="text-[8px] font-normal text-slate-300">no C</span>

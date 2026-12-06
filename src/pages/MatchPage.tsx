@@ -526,9 +526,11 @@ export default function MatchPage() {
   );
 
   /**
-   * C <-> M links. Exact means the same two check-in steps. Soft (≈) means both
-   * the A side and the B side are within 3 h / 5 km of a C point; a single-side
-   * neighbourhood is deliberately not enough.
+   * C <-> M links. A match is either:
+   * - exact: the same A and B check-in pair;
+   * - shared: one A or B check-in is the same;
+   * - near: all four check-ins are distinct but A/A and B/B are both within 3 h / 4 km.
+   * There is deliberately no extra tier in the UI: all three count as a C link.
    */
   const attentionMatches = useMemo(() => {
     const byM = new Map<number, AttentionMatch>();
@@ -546,12 +548,44 @@ export default function MatchPage() {
       const dy = (lat2 - lat1) * 110.57;
       return Math.sqrt(dx * dx + dy * dy) * 1000;
     };
+    const rank = { exact: 0, shared: 1, near: 2 } as const;
 
     for (const [mIndex, link] of attentionTopLinks.entries()) {
       let best: { match: AttentionMatch; score: number } | null = null;
       for (const [cIndex, pair] of coPairs.entries()) {
-        const exact = pair.a.step === link.aStep && pair.b.step === link.bStep;
-        if (!exact) {
+        const sameA = pair.a.step === link.aStep;
+        const sameB = pair.b.step === link.bStep;
+        let kind: AttentionMatch["kind"];
+        let score: number;
+
+        if (sameA && sameB) {
+          kind = "exact";
+          score = 0;
+        } else if (sameA || sameB) {
+          kind = "shared";
+          // Prefer the shared point whose other side is closer, but never reject it:
+          // one shared check-in is already a match by definition.
+          score = 1;
+          const needB = sameA;
+          const linkTime = needB ? link.bTimestamp : link.aTimestamp;
+          const pairTime = needB ? pair.b.slot : pair.a.slot;
+          const linkLon = needB ? link.bLon : link.aLon;
+          const linkLat = needB ? link.bLat : link.aLat;
+          const pairLon = needB ? pair.b.lon : pair.a.lon;
+          const pairLat = needB ? pair.b.lat : pair.a.lat;
+          if (
+            linkTime !== null &&
+            linkLon !== null &&
+            linkLat !== null &&
+            pairLon !== null &&
+            pairLat !== null
+          ) {
+            score = Math.max(
+              Math.abs(linkTime - pairTime) / timeTolerance,
+              metres(linkLon, linkLat, pairLon, pairLat) / 4000,
+            );
+          }
+        } else {
           if (
             link.aTimestamp === null ||
             link.bTimestamp === null ||
@@ -570,29 +604,34 @@ export default function MatchPage() {
           const timeB = Math.abs(link.bTimestamp - pair.b.slot);
           const distA = metres(link.aLon, link.aLat, pair.a.lon, pair.a.lat);
           const distB = metres(link.bLon, link.bLat, pair.b.lon, pair.b.lat);
-          if (timeA > timeTolerance || timeB > timeTolerance || distA > 5000 || distB > 5000) {
+          if (timeA > timeTolerance || timeB > timeTolerance || distA > 4000 || distB > 4000) {
             continue;
           }
-          const score = Math.max(
+          kind = "near";
+          score = Math.max(
             timeA / timeTolerance,
             timeB / timeTolerance,
-            distA / 5000,
-            distB / 5000,
+            distA / 4000,
+            distB / 4000,
           );
-          if (!best || score < best.score) {
-            best = { match: { mIndex, cIndex, exact: false }, score };
-          }
-          continue;
         }
-        // Exact beats any soft neighbourhood.
-        if (!best || !best.match.exact) {
-          best = { match: { mIndex, cIndex, exact: true }, score: 0 };
-        }
+
+        const better =
+          !best ||
+          rank[kind] < rank[best.match.kind] ||
+          (rank[kind] === rank[best.match.kind] && score < best.score);
+        if (better) best = { match: { mIndex, cIndex, kind }, score };
       }
       if (!best) continue;
       byM.set(mIndex, best.match);
       const forC = byC.get(best.match.cIndex);
-      if (!forC || (best.match.exact && !forC.exact)) byC.set(best.match.cIndex, best.match);
+      if (
+        !forC ||
+        rank[best.match.kind] < rank[forC.kind] ||
+        (rank[best.match.kind] === rank[forC.kind] && best.score < 1)
+      ) {
+        byC.set(best.match.cIndex, best.match);
+      }
     }
     return { byM, byC };
   }, [attentionTopLinks, coPairs]);

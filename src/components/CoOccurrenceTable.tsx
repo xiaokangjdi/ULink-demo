@@ -62,9 +62,9 @@ export default function CoOccurrenceTable({
         operational rule for the paper&apos;s spatio-temporal co-occurrence point. Hover a row to
         highlight both check-ins on the map;
         click to pin the pair and fly to it; use <span className="font-semibold">Why?</span> for the
-        evidence drawer. The <span className="font-semibold text-amber-700">M</span> badge marks an
-        exact attention match; <span className="font-semibold text-sky-700">≈M</span> means both the A
-        and B sides are within 3 h / 5 km of the attention pair. Hovering either side highlights both.
+        evidence drawer. The <span className="font-semibold text-amber-700">M</span> badge means an
+        exact pair, at least one shared check-in, or all four check-ins within 3 h / 4 km. Hovering
+        either side highlights both.
       </p>
 
       {pairs.length === 0 ? (
@@ -137,9 +137,9 @@ export default function CoOccurrenceTable({
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
                           linkedActive ? "bg-amber-500 text-white" : "bg-amber-50 text-amber-700"
                         }`}
-                        title={`${match?.exact ? "Same check-in pair as" : "Both sides within 3 h / 5 km of"} attention top point M${mIndex + 1}`}
+                        title={`${match?.kind === "exact" ? "Same check-in pair as" : match?.kind === "shared" ? "Shares one check-in with" : "All four check-ins within 3 h / 4 km of"} attention top point M${mIndex + 1}`}
                       >
-                        <Sparkles size={10} /> {match?.exact ? `M${mIndex + 1}` : `≈M${mIndex + 1}`}
+                        <Sparkles size={10} /> M{mIndex + 1}
                       </span>
                     ) : (
                       <span className="text-slate-300">—</span>
