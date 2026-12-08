@@ -40,14 +40,7 @@ The published pairs are real benchmark data, not synthetic interaction values.
 | Foursquare–Facebook | 8,593 / 7,158 | 1,600 | 5 |
 | ISP–Weibo | 30,429 / 20,730 | 18,834 | 5 |
 
-In total: 78,766 accounts and 2.47 M check-ins across five platforms. Locations are snapped to H3 cells at resolution 5. Test metrics are the mean ± standard deviation over the five seeds:
-
-| Pair | Precision | Recall | F1 | AUC | Accuracy |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| ISP–Weibo | 0.709 ± 0.009 | 0.837 ± 0.007 | 0.738 ± 0.012 | 0.910 ± 0.008 | 0.828 ± 0.012 |
-| Twitter–Foursquare | 0.620 ± 0.009 | 0.725 ± 0.017 | 0.612 ± 0.022 | 0.797 ± 0.013 | 0.705 ± 0.033 |
-| Twitter–Facebook | 0.662 ± 0.008 | 0.784 ± 0.016 | 0.676 ± 0.013 | 0.858 ± 0.014 | 0.771 ± 0.019 |
-| Foursquare–Facebook | 0.620 ± 0.011 | 0.724 ± 0.019 | 0.616 ± 0.017 | 0.789 ± 0.027 | 0.712 ± 0.022 |
+In total: 78,766 accounts and 2.47 M check-ins across five platforms. Locations are snapped to H3 cells at resolution 5.
 
 The displayed score is the model's sigmoid output, not a calibrated probability; the 0.5 threshold is taken from the model's original evaluation code. The ground-truth label is shown for inspection only and is never an input to the model. Evidence verification drops the selected check-ins together with their nearby redundant check-ins (±3 h / 4 km), so the reported delta reflects the removal of a local cluster.
 
